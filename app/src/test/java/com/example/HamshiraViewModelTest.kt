@@ -183,6 +183,12 @@ class HamshiraViewModelTest {
             }
         }
         assertTrue(errorState.consultationState is ConsultationState.Error)
+        val errorMessage = (errorState.consultationState as ConsultationState.Error).message
+        assertEquals(
+            "Ҳозир ҷавоб дода наметавонам. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед.",
+            errorMessage
+        )
+        assertFalse(errorMessage.contains("Temporary network error"))
 
         shouldFail = false
         viewModel.retryFailedPrompt()

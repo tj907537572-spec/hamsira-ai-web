@@ -1,0 +1,89 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#EEF8F7"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Left panel: >1 yr Child 5 back blows -->
+    <path
+        android:fillColor="#38BDF8"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M88,104 C92,94 106,92 114,98 L120,164 L82,164 Z" />
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M112,68 A13,13 0 1,1 111.9,68 Z" />
+    <!-- Back blow hand & arrow -->
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M62,74 L86,98 M86,98 L76,97 M86,98 L85,88" />
+
+    <!-- Divider arrow -->
+    <path
+        android:strokeColor="#64748B"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M142,110 H164 M164,110 L157,104 M164,110 L157,116" />
+
+    <!-- Right panel: >1 yr Helper behind child doing 5 abdominal thrusts above navel (inward & upward) -->
+    <!-- Helper kneeling behind -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M180,84 C180,72 192,66 206,66 C218,66 226,74 226,88 L226,164 L178,164 Z" />
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M202,34 A13,13 0 1,1 201.9,34 Z" />
+
+    <!-- Child in front -->
+    <path
+        android:fillColor="#38BDF8"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M224,96 C224,88 234,84 244,86 C252,88 256,96 256,108 L258,164 L222,164 Z" />
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M240,56 A12,12 0 1,1 239.9,56 Z" />
+
+    <!-- Helper arm wrapping around abdomen above navel -->
+    <path
+        android:strokeColor="#0B5F5E"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:pathData="M204,108 L236,120" />
+    <!-- Fist above navel -->
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M238,113 A7,7 0 1,1 237.9,113 Z" />
+
+    <!-- Inward and upward curved thrust arrow -->
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M276,124 Q256,122 246,102 M246,102 L245,112 M246,102 L255,107" />
+
+    <!-- Ground line -->
+    <path
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M48,164 H276" />
+</vector>

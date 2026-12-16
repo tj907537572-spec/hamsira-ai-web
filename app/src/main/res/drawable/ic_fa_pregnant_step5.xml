@@ -1,0 +1,66 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Warning background -->
+    <path
+        android:fillColor="#FFF5F5"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Left: Unconscious -> Call 103 + start CPR -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#D9383A"
+        android:strokeWidth="2"
+        android:pathData="M24,30 H188 C194,30 198,34 198,40 V162 C198,168 194,172 188,172 H24 C18,172 14,168 14,162 V40 C14,34 18,30 24,30 Z" />
+
+    <!-- Woman lying flat on back for CPR -->
+    <path
+        android:fillColor="#EC4899"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M40,136 H134 V152 H40 Z" />
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M152,128 A12,12 0 1,1 151.9,128 Z" />
+    <!-- CPR chest compressions -->
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M82,92 H102 V116 H82 Z" />
+    <path
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M92,118 L92,134 M92,134 L85,127 M92,134 L99,127" />
+
+    <!-- Red Heart + 103 badge -->
+    <path
+        android:fillColor="#D9383A"
+        android:pathData="M148,48 C144,42 134,42 132,50 C130,58 148,70 148,70 C148,70 166,58 164,50 C162,42 152,42 148,48 Z" />
+
+    <!-- Right: Visible item only + Doctor check afterward -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="2"
+        android:pathData="M216,30 H296 C302,30 306,34 306,40 V162 C306,168 302,172 296,172 H216 C210,172 206,168 206,162 V40 C206,34 210,30 216,30 Z" />
+    <!-- Eye symbol (visible object only) -->
+    <path
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="3"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M226,72 Q256,48 286,72 Q256,96 226,72 Z" />
+    <path
+        android:fillColor="#0E7C7B"
+        android:pathData="M256,64 A8,8 0 1,1 255.9,64 Z" />
+    <!-- Medical cross (doctor checkup afterward) -->
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M250,114 H262 V126 H274 V138 H262 V150 H250 V138 H238 V126 H250 Z" />
+</vector>

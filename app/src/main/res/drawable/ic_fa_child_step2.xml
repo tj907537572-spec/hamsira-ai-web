@@ -1,0 +1,85 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Soft urgent background -->
+    <path
+        android:fillColor="#FFF5F5"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Child unable to cough or breathe -->
+    <path
+        android:fillColor="#60A5FA"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M78,108 C78,96 90,92 104,92 C118,92 128,100 128,112 L130,166 L76,166 Z" />
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M103,60 A15,15 0 1,1 102.9,60 Z" />
+    <!-- Hands clutching neck -->
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M95,92 C89,88 94,81 103,85 C112,81 117,88 111,92 Z" />
+
+    <!-- Blocked airway / silent sound icon -->
+    <path
+        android:fillColor="#FDE8E8"
+        android:strokeColor="#D9383A"
+        android:strokeWidth="2.5"
+        android:pathData="M150,48 A16,16 0 1,1 149.9,48 Z" />
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M142,56 L158,72 M158,56 L142,72" />
+
+    <!-- Urgent 103 Phone Card -->
+    <path
+        android:fillColor="#D9383A"
+        android:pathData="M196,44 H276 C284,44 290,50 290,58 V138 C290,146 284,152 276,152 H196 C188,152 182,146 182,138 V58 C182,50 188,44 196,44 Z" />
+    <!-- Phone handset silhouette -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M214,68 C212,68 210,70 210,73 C210,98 230,118 255,118 C258,118 260,116 260,114 V104 C260,101 258,99 255,99 L246,99 C244,99 242,100 241,102 L238,106 C230,102 224,96 220,88 L224,85 C226,84 227,82 227,80 V71 C227,69 225,68 223,68 Z" />
+    <!-- Ringing waves -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M242,70 Q254,72 256,84 M246,60 Q266,64 268,84" />
+
+    <!-- Simple "103" digits drawn cleanly as vector strokes -->
+    <!-- 1 -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M214,132 L218,128 V143" />
+    <!-- 0 -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M235,128 C240,128 242,131 242,135.5 C242,140 240,143 235,143 C230,143 228,140 228,135.5 C228,131 230,128 235,128 Z" />
+    <!-- 3 -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M251,129 H260 L255,135 C259,135 261,137 261,139.5 C261,142 258,143 254,143 C251,143 250,142 250,142" />
+
+    <!-- Ground line -->
+    <path
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M48,166 H272" />
+</vector>

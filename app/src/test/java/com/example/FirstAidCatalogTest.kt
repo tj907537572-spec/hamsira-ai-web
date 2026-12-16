@@ -61,18 +61,38 @@ class FirstAidCatalogTest {
     }
 
     @Test
-    fun `first aid catalog includes all 6 required emergencies with images and video scenes`() {
-        val topics = FirstAidCatalog.topics(AppLanguage.TG)
-        val ids = topics.map { it.id }.toSet()
+    fun `first aid catalog includes all 8 required emergencies with images and video scenes in all languages`() {
+        val expectedIds = setOf(
+            "burns",
+            "bleeding",
+            "choking",
+            "fainting",
+            "fever",
+            "wounds",
+            "child_choking",
+            "pregnant_choking"
+        )
 
-        assertEquals(setOf("burns", "bleeding", "choking", "fainting", "fever", "wounds"), ids)
-        topics.forEach { topic ->
-            assertTrue("Missing drawable for ${topic.id}", topic.imageRes != 0)
-            assertTrue("Missing video scenes for ${topic.id}", topic.videoScenes.size >= 4)
-            assertTrue("Missing doSteps for ${topic.id}", topic.doSteps.isNotEmpty())
-            assertTrue("Missing doNotSteps for ${topic.id}", topic.doNotSteps.isNotEmpty())
-            assertTrue("Missing redFlags for ${topic.id}", topic.redFlags.isNotEmpty())
-            assertTrue("Missing officialVideoUrl for ${topic.id}", topic.officialVideoUrl.startsWith("https://"))
+        AppLanguage.entries.forEach { lang ->
+            val topics = FirstAidCatalog.topics(lang)
+            val ids = topics.map { it.id }.toSet()
+            assertEquals("Topic mismatch for $lang", expectedIds, ids)
+
+            topics.forEach { topic ->
+                assertTrue("Missing drawable for ${topic.id} ($lang)", topic.imageRes != 0)
+                assertTrue("Missing video scenes for ${topic.id} ($lang)", topic.videoScenes.size >= 4)
+                assertTrue("Missing doSteps for ${topic.id} ($lang)", topic.doSteps.isNotEmpty())
+                assertTrue("Missing doNotSteps for ${topic.id} ($lang)", topic.doNotSteps.isNotEmpty())
+                assertTrue("Missing redFlags for ${topic.id} ($lang)", topic.redFlags.isNotEmpty())
+                assertTrue("Missing officialVideoUrl for ${topic.id} ($lang)", topic.officialVideoUrl.startsWith("https://"))
+
+                if (topic.id == "child_choking" || topic.id == "pregnant_choking") {
+                    topic.videoScenes.forEach { scene ->
+                        assertNotNull("Missing step vector drawable for ${topic.id} step ${scene.stepNumber}", scene.imageRes)
+                        assertTrue("Invalid step drawable for ${topic.id} step ${scene.stepNumber}", (scene.imageRes ?: 0) != 0)
+                    }
+                }
+            }
         }
     }
 

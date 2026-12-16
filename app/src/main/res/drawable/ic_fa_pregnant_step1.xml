@@ -1,0 +1,74 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Urgent background -->
+    <path
+        android:fillColor="#FFF5F5"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Pregnant woman clutching throat -->
+    <path
+        android:fillColor="#EC4899"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M78,80 C78,68 90,62 104,64 C116,66 124,78 124,94 C140,108 142,132 126,148 L124,166 L76,166 Z" />
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M102,28 A15,15 0 1,1 101.9,28 Z" />
+    <!-- Hands at throat -->
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M94,64 C88,60 93,53 102,57 C111,53 116,60 110,64 Z" />
+
+    <!-- Urgent arrow to 103 phone -->
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M148,98 H172 M172,98 L164,91 M172,98 L164,105" />
+
+    <!-- Urgent 103 Call Card -->
+    <path
+        android:fillColor="#D9383A"
+        android:pathData="M196,42 H276 C284,42 290,48 290,56 V140 C290,148 284,154 276,154 H196 C188,154 182,148 182,140 V56 C182,48 188,42 196,42 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M214,68 C212,68 210,70 210,73 C210,98 230,118 255,118 C258,118 260,116 260,114 V104 C260,101 258,99 255,99 L246,99 C244,99 242,100 241,102 L238,106 C230,102 224,96 220,88 L224,85 C226,84 227,82 227,80 V71 C227,69 225,68 223,68 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M242,70 Q254,72 256,84 M246,60 Q266,64 268,84" />
+
+    <!-- 103 digits -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M214,134 L218,130 V145" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M235,130 C240,130 242,133 242,137.5 C242,142 240,145 235,145 C230,145 228,142 228,137.5 C228,133 230,130 235,130 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M251,131 H260 L255,137 C259,137 261,139 261,141.5 C261,144 258,145 254,145 C251,145 250,144 250,144" />
+
+    <path
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M48,166 H272" />
+</vector>

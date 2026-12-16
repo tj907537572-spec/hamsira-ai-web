@@ -61,6 +61,13 @@ fun EmergencyAmbulanceSheet(
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             context.startActivity(intent)
+        }.onFailure { error ->
+            android.util.Log.e("EmergencyAmbulanceSheet", "Failed to open dialer for $number", error)
+            android.widget.Toast.makeText(
+                context,
+                strings.emergencyCallHint,
+                android.widget.Toast.LENGTH_SHORT
+            ).show()
         }
     }
 

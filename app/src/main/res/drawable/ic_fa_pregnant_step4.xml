@@ -1,0 +1,67 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#EEF8F7"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Left circle: 5 Back Blows -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="2.5"
+        android:pathData="M86,54 A40,40 0 1,1 85.9,54 Z" />
+    <!-- 5 -->
+    <path
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M96,76 H76 V92 H92 C98,92 100,97 100,103 C100,110 95,114 86,114 H74" />
+
+    <!-- Right circle: 5 Chest Presses -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="2.5"
+        android:pathData="M234,54 A40,40 0 1,1 233.9,54 Z" />
+    <!-- 5 -->
+    <path
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M244,76 H224 V92 H240 C246,92 248,97 248,103 C248,110 243,114 234,114 H222" />
+
+    <!-- Repeat cycle arrows between them -->
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M132,74 Q160,52 188,74 M188,74 L179,75 M188,74 L185,65" />
+    <path
+        android:strokeColor="#16A34A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M188,118 Q160,140 132,118 M132,118 L141,117 M132,118 L135,127" />
+
+    <!-- Green airway cleared badge at bottom center -->
+    <path
+        android:fillColor="#DCFCE7"
+        android:strokeColor="#16A34A"
+        android:strokeWidth="2.5"
+        android:pathData="M160,144 A18,18 0 1,1 159.9,144 Z" />
+    <path
+        android:strokeColor="#16A34A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M150,162 L157,169 L171,155" />
+</vector>

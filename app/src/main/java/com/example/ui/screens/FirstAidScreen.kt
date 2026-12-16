@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -375,6 +376,7 @@ fun FirstAidScreen(
                 FirstAidTopicDetailSheet(
                     topic = topic,
                     initialVideoMode = uiState.firstAidStartInVideoMode,
+                    isOnline = uiState.isOnline,
                     strings = strings,
                     onOpenEmergency = {
                         onCloseTopic()
@@ -641,6 +643,7 @@ private fun FirstAidTopicCard(
 private fun FirstAidTopicDetailSheet(
     topic: FirstAidTopic,
     initialVideoMode: Boolean,
+    isOnline: Boolean,
     strings: AppStrings,
     onOpenEmergency: () -> Unit,
     onAskNurse: () -> Unit
@@ -649,6 +652,7 @@ private fun FirstAidTopicDetailSheet(
     val context = LocalContext.current
     var showVideoPlayer by rememberSaveable(topic.id) { mutableStateOf(initialVideoMode) }
     var showZoomPhotoDialog by remember { mutableStateOf(false) }
+    var zoomedImageOverride by remember { mutableStateOf<Pair<String, Int>?>(null) }
 
     Column(
         modifier = Modifier
@@ -714,7 +718,10 @@ private fun FirstAidTopicDetailSheet(
             )
         } else {
             Card(
-                onClick = { showZoomPhotoDialog = true },
+                onClick = {
+                    zoomedImageOverride = null
+                    showZoomPhotoDialog = true
+                },
                 shape = RoundedCornerShape(18.dp),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 modifier = Modifier
@@ -758,6 +765,68 @@ private fun FirstAidTopicDetailSheet(
                     }
                 }
             }
+
+            val stepIllustrations = remember(topic.id) {
+                topic.videoScenes.filter { it.imageRes != null }
+            }
+            if (stepIllustrations.isNotEmpty()) {
+                LazyRow(
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("first_aid_step_illustrations_row")
+                ) {
+                    items(stepIllustrations, key = { it.stepNumber }) { scene ->
+                        val stepImg = scene.imageRes ?: topic.imageRes
+                        Card(
+                            onClick = {
+                                zoomedImageOverride = "${scene.stepNumber}. ${scene.title}" to stepImg
+                                showZoomPhotoDialog = true
+                            },
+                            shape = RoundedCornerShape(14.dp),
+                            border = BorderStroke(
+                                1.dp,
+                                if (scene.isWarningScene) {
+                                    statusColors.urgent.copy(alpha = 0.45f)
+                                } else {
+                                    MaterialTheme.colorScheme.outlineVariant
+                                }
+                            ),
+                            colors = CardDefaults.cardColors(
+                                containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+                            ),
+                            modifier = Modifier
+                                .width(154.dp)
+                                .testTag("first_aid_step_photo_${scene.stepNumber}")
+                        ) {
+                            Column(modifier = Modifier.padding(8.dp)) {
+                                Image(
+                                    painter = painterResource(id = stepImg),
+                                    contentDescription = scene.title,
+                                    contentScale = ContentScale.Fit,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .aspectRatio(16f / 10f)
+                                        .clip(RoundedCornerShape(10.dp))
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = "${scene.stepNumber}. ${scene.title}",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = if (scene.isWarningScene) {
+                                        statusColors.urgent
+                                    } else {
+                                        MaterialTheme.colorScheme.onSurface
+                                    },
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         FirstAidChecklistCard(
@@ -784,31 +853,74 @@ private fun FirstAidTopicDetailSheet(
             containerColor = statusColors.urgentContainer.copy(alpha = 0.65f)
         )
 
-        OutlinedButton(
-            onClick = {
-                runCatching {
-                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(topic.officialVideoUrl)).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (isOnline) {
+            OutlinedButton(
+                onClick = {
+                    runCatching {
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(topic.officialVideoUrl)).apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        context.startActivity(intent)
                     }
-                    context.startActivity(intent)
+                },
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("first_aid_online_video_button")
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = strings.firstAidOpenOnlineVideo,
+                    style = MaterialTheme.typography.labelLarge
+                )
+            }
+        } else {
+            Surface(
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                shape = RoundedCornerShape(14.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("first_aid_offline_media_card")
+            ) {
+                Row(
+                    modifier = Modifier.padding(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Image(
+                        painter = painterResource(id = topic.imageRes),
+                        contentDescription = topic.title,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(RoundedCornerShape(10.dp))
+                            .clickable { showZoomPhotoDialog = true }
+                    )
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(3.dp)
+                    ) {
+                        Text(
+                            text = strings.firstAidOfflineVideoFallbackTitle,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = strings.firstAidOfflineVideoFallbackSub,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                 }
-            },
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp)
-                .testTag("first_aid_online_video_button")
-        ) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                contentDescription = null,
-                modifier = Modifier.size(18.dp)
-            )
-            Spacer(modifier = Modifier.width(8.dp))
-            Text(
-                text = strings.firstAidOpenOnlineVideo,
-                style = MaterialTheme.typography.labelLarge
-            )
+            }
         }
 
         OutlinedButton(
@@ -856,7 +968,12 @@ private fun FirstAidTopicDetailSheet(
     }
 
     if (showZoomPhotoDialog) {
-        Dialog(onDismissRequest = { showZoomPhotoDialog = false }) {
+        val dialogTitle = zoomedImageOverride?.first ?: topic.title
+        val dialogImageRes = zoomedImageOverride?.second ?: topic.imageRes
+        Dialog(onDismissRequest = {
+            showZoomPhotoDialog = false
+            zoomedImageOverride = null
+        }) {
             Surface(
                 shape = RoundedCornerShape(20.dp),
                 color = MaterialTheme.colorScheme.surface,
@@ -869,15 +986,18 @@ private fun FirstAidTopicDetailSheet(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = topic.title,
+                            text = dialogTitle,
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f)
                         )
                         IconButton(
-                            onClick = { showZoomPhotoDialog = false },
+                            onClick = {
+                                showZoomPhotoDialog = false
+                                zoomedImageOverride = null
+                            },
                             modifier = Modifier.minimumInteractiveComponentSize()
                         ) {
                             Icon(
@@ -888,8 +1008,8 @@ private fun FirstAidTopicDetailSheet(
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Image(
-                        painter = painterResource(id = topic.imageRes),
-                        contentDescription = topic.title,
+                        painter = painterResource(id = dialogImageRes),
+                        contentDescription = dialogTitle,
                         contentScale = ContentScale.Fit,
                         modifier = Modifier
                             .fillMaxWidth()

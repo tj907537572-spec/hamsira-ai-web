@@ -83,8 +83,12 @@ class HamshiraAiRepository(
                     val rawBody = response.body?.string().orEmpty()
                     if (!response.isSuccessful) {
                         val detail = extractApiError(rawBody)
+                        Log.e(
+                            TAG,
+                            "Backend HTTP ${response.code} error; detail=${detail.ifBlank { "<empty>" }}"
+                        )
                         throw BackendConsultationException(
-                            httpErrorMessage(language, response.code, detail)
+                            httpErrorMessage(language, response.code)
                         )
                     }
 
@@ -242,7 +246,8 @@ class HamshiraAiRepository(
 
         val apiError = extractApiErrorFromJsonObject(root)
         if (apiError.isNotBlank()) {
-            throw BackendConsultationException(serverReportedErrorMessage(language, apiError))
+            Log.e(TAG, "Backend JSON reported error: $apiError")
+            throw BackendConsultationException(serverUnavailableMessage(language))
         }
 
         val candidates = root.optJSONArray("candidates")
@@ -303,67 +308,36 @@ class HamshiraAiRepository(
         }
     }
 
-    private fun httpErrorMessage(language: AppLanguage, code: Int, detail: String): String {
-        val base = when (code) {
-            400 -> when (language) {
-                AppLanguage.TG -> "Дархости нодуруст ба сервер (400)."
-                AppLanguage.RU -> "Некорректный запрос к серверу (400)."
-                AppLanguage.UZ_LATN -> "Serverga noto'g'ri so'rov yuborildi (400)."
-            }
-            404 -> when (language) {
-                AppLanguage.TG -> "Хизмати сервер ёфт нашуд (404)."
-                AppLanguage.RU -> "Сервис сервера не найден (404)."
-                AppLanguage.UZ_LATN -> "Server xizmati topilmadi (404)."
-            }
-            405 -> when (language) {
-                AppLanguage.TG -> "Усули дархост аз ҷониби сервер дастгирӣ намешавад (405)."
-                AppLanguage.RU -> "Метод запроса не поддерживается сервером (405)."
-                AppLanguage.UZ_LATN -> "So'rov usuli server tomonidan qo'llab-quvvatlanmaydi (405)."
-            }
-            413 -> when (language) {
-                AppLanguage.TG -> "Ҳаҷми акс ё видео барои фиристодан ба сервер хеле калон аст. Файли хурдтарро интихоб кунед."
-                AppLanguage.RU -> "Размер фото или видео слишком велик для отправки на сервер. Выберите файл поменьше."
-                AppLanguage.UZ_LATN -> "Rasm yoki video hajmi server uchun juda katta. Kichikroq fayl tanlang."
-            }
-            429 -> when (language) {
-                AppLanguage.TG -> "Дархостҳо хеле зиёданд. Лутфан пас аз чанд лаҳза аз нав кӯшиш кунед."
-                AppLanguage.RU -> "Слишком много запросов. Пожалуйста, повторите попытку чуть позже."
-                AppLanguage.UZ_LATN -> "So'rovlar juda ko'p. Iltimos, birozdan keyin qayta urinib ko'ring."
-            }
-            in 500..599 -> when (language) {
-                AppLanguage.TG -> "Хатои сервери Ҳамшира AI ($code)."
-                AppLanguage.RU -> "Ошибка сервера Ҳамшира AI ($code)."
-                AppLanguage.UZ_LATN -> "Hamshira AI serverida xatolik ($code)."
-            }
-            else -> when (language) {
-                AppLanguage.TG -> "Хатои пайвастшавӣ ба сервер (HTTP $code)."
-                AppLanguage.RU -> "Ошибка связи с сервером (HTTP $code)."
-                AppLanguage.UZ_LATN -> "Server bilan bog'lanishda xatolik (HTTP $code)."
-            }
+    private fun httpErrorMessage(language: AppLanguage, code: Int): String = when (code) {
+        408, 504 -> timeoutErrorMessage(language)
+        413 -> when (language) {
+            AppLanguage.TG -> "Ҳаҷми акс ё видео калон аст. Файли хурдтар интихоб кунед. Дар ҳолати хатарнок ба 103 занг занед."
+            AppLanguage.RU -> "Размер фото или видео слишком велик. Выберите файл поменьше. При опасных симптомах звоните 103."
+            AppLanguage.UZ_LATN -> "Rasm yoki video hajmi juda katta. Kichikroq fayl tanlang. Xavfli holatda 103 ga qo'ng'iroq qiling."
         }
-        return if (detail.isNotBlank() && code !in setOf(404, 405, 413)) {
-            "$base ($detail)"
-        } else {
-            base
-        }
+        429 -> rateLimitedMessage(language)
+        500, 502, 503, in 505..599 -> serverUnavailableMessage(language)
+        else -> serverUnavailableMessage(language)
     }
 
-    private fun serverReportedErrorMessage(language: AppLanguage, detail: String): String = when (language) {
-        AppLanguage.TG -> "Хатои сервер: $detail"
-        AppLanguage.RU -> "Ошибка сервера: $detail"
-        AppLanguage.UZ_LATN -> "Server xatosi: $detail"
+    private fun serverUnavailableMessage(language: AppLanguage): String = when (language) {
+        AppLanguage.TG -> "Ҳозир ҷавоб дода наметавонам. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед."
+        AppLanguage.RU -> "Сейчас не удаётся ответить. Попробуйте позже. При опасных симптомах звоните 103."
+        AppLanguage.UZ_LATN -> "Hozir javob bera olmayapman. Keyinroq urinib ko'ring. Xavfli holatda 103 ga qo'ng'iroq qiling."
     }
 
-    private fun invalidJsonMessage(language: AppLanguage): String = when (language) {
-        AppLanguage.TG -> "Ҷавоби сервер дар шакли нодуруст омад. Лутфан баъдтар аз нав кӯшиш кунед."
-        AppLanguage.RU -> "Сервер вернул ответ в неожиданном формате. Попробуйте позже."
-        AppLanguage.UZ_LATN -> "Serverdan kutilmagan formatdagi javob keldi. Keyinroq urinib ko'ring."
+    private fun rateLimitedMessage(language: AppLanguage): String = when (language) {
+        AppLanguage.TG -> "Дархостҳо зиёд шуданд. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед."
+        AppLanguage.RU -> "Слишком много запросов. Попробуйте позже. При опасных симптомах звоните 103."
+        AppLanguage.UZ_LATN -> "So'rovlar ko'payib ketdi. Keyinroq urinib ko'ring. Xavfli holatda 103 ga qo'ng'iroq qiling."
     }
+
+    private fun invalidJsonMessage(language: AppLanguage): String = serverUnavailableMessage(language)
 
     private fun safetyBlockedMessage(language: AppLanguage): String = when (language) {
-        AppLanguage.TG -> "Ба ин дархост ҷавоб додан имконнопазир аст. Саволро ором ва муфассалтар нависед ё ба 103 муроҷиат кунед."
-        AppLanguage.RU -> "Не удалось сформировать ответ по данному запросу. Переформулируйте вопрос или при срочных симптомах звоните 103."
-        AppLanguage.UZ_LATN -> "Ushbu so'rovga javob berib bo'lmadi. Savolni boshqacha yozing yoki shoshilinch holatda 103 ga murojaat qiling."
+        AppLanguage.TG -> "Ба ин дархост ҷавоб додан имконнопазир аст. Саволро равшантар нависед ё ба 103 занг занед."
+        AppLanguage.RU -> "Не удалось сформировать ответ. Уточните вопрос или при опасных симптомах звоните 103."
+        AppLanguage.UZ_LATN -> "Ushbu so'rovga javob berib bo'lmadi. Savolni aniqlashtiring yoki xavfli holatda 103 ga qo'ng'iroq qiling."
     }
 
     private fun emptyPromptMessage(language: AppLanguage): String = when (language) {
@@ -373,34 +347,22 @@ class HamshiraAiRepository(
     }
 
     private fun networkUnavailableMessage(language: AppLanguage): String = when (language) {
-        AppLanguage.TG -> "Ба сервер пайваст шудан нашуд. Пайвасти интернетро санҷед."
-        AppLanguage.RU -> "Не удалось подключиться к серверу. Проверьте подключение к интернету."
-        AppLanguage.UZ_LATN -> "Serverga ulanib bo'lmadi. Internet aloqasini tekshiring."
+        AppLanguage.TG -> "Пайвасти интернет нест. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед."
+        AppLanguage.RU -> "Нет подключения к интернету. Попробуйте позже. При опасных симптомах звоните 103."
+        AppLanguage.UZ_LATN -> "Internet aloqasi yo'q. Keyinroq urinib ko'ring. Xavfli holatda 103 ga qo'ng'iroq qiling."
     }
 
-    private fun networkIoErrorMessage(language: AppLanguage): String = when (language) {
-        AppLanguage.TG -> "Мушкилии шабака ҳангоми ирсоли дархост. Аз нав кӯшиш кунед."
-        AppLanguage.RU -> "Сетевая ошибка при отправке запроса. Повторите попытку."
-        AppLanguage.UZ_LATN -> "So'rov yuborishda tarmoq xatosi yuz berdi. Qayta urinib ko'ring."
-    }
+    private fun networkIoErrorMessage(language: AppLanguage): String = networkUnavailableMessage(language)
 
     private fun timeoutErrorMessage(language: AppLanguage): String = when (language) {
-        AppLanguage.TG -> "Вақти интизории ҷавоб ба охир расид. Пайвастро санҷед ва аз нав кӯшиш кунед."
-        AppLanguage.RU -> "Превышено время ожидания ответа от сервера. Повторите попытку."
-        AppLanguage.UZ_LATN -> "Serverdan javob kutish vaqti tugadi. Qayta urinib ko'ring."
+        AppLanguage.TG -> "Вақти интизорӣ ба охир расид. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед."
+        AppLanguage.RU -> "Время ожидания истекло. Попробуйте позже. При опасных симптомах звоните 103."
+        AppLanguage.UZ_LATN -> "Kutish vaqti tugadi. Keyinroq urinib ko'ring. Xavfli holatda 103 ga qo'ng'iroq qiling."
     }
 
-    private fun unexpectedErrorMessage(language: AppLanguage): String = when (language) {
-        AppLanguage.TG -> "Аз сервер ҷавоб гирифта нашуд. Лутфан баъдтар кӯшиш кунед."
-        AppLanguage.RU -> "Не удалось получить ответ от сервера. Пожалуйста, попробуйте позже."
-        AppLanguage.UZ_LATN -> "Serverdan javob olib bo'lmadi. Keyinroq qayta urinib ko'ring."
-    }
+    private fun unexpectedErrorMessage(language: AppLanguage): String = serverUnavailableMessage(language)
 
-    private fun emptyResponseMessage(language: AppLanguage): String = when (language) {
-        AppLanguage.TG -> "Ёрдамчӣ ҷавоб сохта натавонист. Саволро равшантар нависед."
-        AppLanguage.RU -> "Ассистент не смог сформировать ответ. Попробуйте переформулировать вопрос."
-        AppLanguage.UZ_LATN -> "Yordamchi javob tuza olmadi. Savolni boshqacha yozib ko'ring."
-    }
+    private fun emptyResponseMessage(language: AppLanguage): String = serverUnavailableMessage(language)
 
     private fun buildSystemInstruction(
         language: AppLanguage,

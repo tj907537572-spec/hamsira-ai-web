@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
@@ -23,6 +24,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -61,6 +64,7 @@ import androidx.compose.material.icons.rounded.MedicalServices
 import androidx.compose.material.icons.rounded.PlayCircleFilled
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -312,6 +316,7 @@ fun ChatScreen(
                                 errorMessage = state.message,
                                 strings = strings,
                                 onRetry = onRetryClick,
+                                onOpenEmergency = onOpenEmergency,
                                 onDismiss = onDismissError
                             )
                         }
@@ -1318,14 +1323,17 @@ private fun AssistantThinkingCard(strings: AppStrings) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ErrorBannerCard(
     errorMessage: String,
     strings: AppStrings,
     onRetry: () -> Unit,
+    onOpenEmergency: () -> Unit,
     onDismiss: () -> Unit
 ) {
     val statusColors = LocalHamshiraStatusColors.current
+    val context = LocalContext.current
     Surface(
         color = statusColors.urgentContainer.copy(alpha = 0.7f),
         shape = RoundedCornerShape(16.dp),
@@ -1359,21 +1367,60 @@ private fun ErrorBannerCard(
                 }
             }
             Spacer(modifier = Modifier.height(8.dp))
-            OutlinedButton(
-                onClick = onRetry,
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = statusColors.urgent
-                ),
-                border = BorderStroke(1.dp, statusColors.urgent.copy(alpha = 0.5f)),
-                modifier = Modifier.testTag("retry_button")
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                modifier = Modifier.fillMaxWidth()
             ) {
-                Icon(
-                    imageVector = Icons.Rounded.Refresh,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
-                )
-                Spacer(modifier = Modifier.width(6.dp))
-                Text(text = strings.retryLabel)
+                OutlinedButton(
+                    onClick = onRetry,
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = statusColors.urgent
+                    ),
+                    border = BorderStroke(1.dp, statusColors.urgent.copy(alpha = 0.5f)),
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .testTag("retry_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Refresh,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(text = strings.retryLabel)
+                }
+
+                Button(
+                    onClick = {
+                        runCatching {
+                            val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:103")).apply {
+                                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            }
+                            context.startActivity(intent)
+                        }.onFailure {
+                            onOpenEmergency()
+                        }
+                    },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = statusColors.urgent,
+                        contentColor = MaterialTheme.colorScheme.onError
+                    ),
+                    modifier = Modifier
+                        .minimumInteractiveComponentSize()
+                        .testTag("error_call_103_button")
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.LocalPhone,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = strings.errorCall103Label,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
         }
     }

@@ -1,0 +1,82 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Soft warm teal/rose medical background -->
+    <path
+        android:fillColor="#EEF8F7"
+        android:pathData="M0,0H320V200H0Z" />
+    <path
+        android:fillColor="#FCE7E7"
+        android:pathData="M242,18 A40,40 0 1,1 241.9,18 Z" />
+
+    <!-- Helper standing behind -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M78,80 C78,64 92,58 106,58 C120,58 132,66 132,82 L136,168 L74,168 Z" />
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M105,24 A15,15 0 1,1 104.9,24 Z" />
+
+    <!-- Pregnant woman standing slightly forward -->
+    <!-- Upper torso -->
+    <path
+        android:fillColor="#EC4899"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M150,76 C150,64 162,58 176,60 C190,62 198,74 198,90 C216,104 220,130 202,148 L198,168 L146,168 Z" />
+    <!-- Pregnant woman head -->
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M174,26 A15,15 0 1,1 173.9,26 Z" />
+
+    <!-- Helper arms reaching around to MID-CHEST (clearly ABOVE belly) -->
+    <path
+        android:strokeColor="#0B5F5E"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:pathData="M122,88 L178,88" />
+    <!-- Chest target highlight -->
+    <path
+        android:fillColor="#DCFCE7"
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="2.5"
+        android:pathData="M180,78 A9,9 0 1,1 179.9,78 Z" />
+
+    <!-- Red X protection over belly (NO abdominal pressure) -->
+    <path
+        android:fillColor="#FDE8E8"
+        android:strokeColor="#D9383A"
+        android:strokeWidth="2"
+        android:pathData="M196,112 A13,13 0 1,1 195.9,112 Z" />
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M189,118 L203,132 M203,118 L189,132" />
+
+    <!-- 103 Emergency cross card -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#D9383A"
+        android:strokeWidth="2.5"
+        android:pathData="M242,32 H292 C296,32 298,34 298,38 V66 C298,70 296,72 292,72 H242 C238,72 236,70 236,66 V38 C236,34 238,32 242,32 Z" />
+    <path
+        android:fillColor="#D9383A"
+        android:pathData="M263,40 H271 V48 H279 V56 H271 V64 H263 V56 H255 V48 H263 Z" />
+
+    <!-- Ground line -->
+    <path
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M48,168 H272" />
+</vector>

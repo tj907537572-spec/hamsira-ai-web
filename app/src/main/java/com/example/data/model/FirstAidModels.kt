@@ -21,7 +21,8 @@ data class FirstAidVideoScene(
     val title: String,
     val caption: String,
     val durationSeconds: Int = 4,
-    val isWarningScene: Boolean = false
+    val isWarningScene: Boolean = false,
+    @DrawableRes val imageRes: Int? = null
 )
 
 data class FirstAidTopic(
@@ -335,6 +336,132 @@ object FirstAidCatalog {
             ),
             officialVideoUrl = "https://www.youtube.com/results?search_query=Red+Cross+first+aid+cuts+and+wounds",
             consultPrompt = "Буридагии сабуки пӯст дорам. Чӣ тавр захмро тоза нигоҳ дорам ва аломатҳои сироятро сари вақт фаҳмам?"
+        ),
+        FirstAidTopic(
+            id = "child_choking",
+            title = "Дар гулӯи кӯдак чизе дармонд",
+            shortBadge = "Гулӯгирии кӯдак",
+            summary = "Ёрии фаврӣ ба кӯдакони то 1-сола ва аз 1-сола боло ҳангоми дармондани чиз дар роҳи нафас.",
+            imageRes = R.drawable.ic_fa_child_choking,
+            videoDurationLabel = "0:24",
+            animationType = FirstAidAnimationType.CHOKING_HEIMLICH,
+            videoScenes = listOf(
+                FirstAidVideoScene(
+                    stepNumber = 1,
+                    title = "Агар сулфа, гиря ё гап занад",
+                    caption = "Агар сулфа кунад, гиря кунад ё гап занад: бигзор сулфа кунад, аз наздаш нарав.",
+                    imageRes = R.drawable.ic_fa_child_step1
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 2,
+                    title = "Агар нафас ё овоз набошад — 103",
+                    caption = "Агар нафас кашида, сулфида ё овоз бароварда натавонад: ба 103 занг зан.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_child_step2
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 3,
+                    title = "То 1-сола: 5 зарба байни шонаҳо",
+                    caption = "То 1-сола: рӯ ба поён, сар пасттар. 5 зарба байни шонаҳо зан.",
+                    imageRes = R.drawable.ic_fa_child_step3
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 4,
+                    title = "То 1-сола: 5 пахш ба миёнаи сина",
+                    caption = "Баъд 5 пахш ба миёнаи сина бо пояи як кафи даст. Ба шикам пахш накун.",
+                    imageRes = R.drawable.ic_fa_child_step4
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 5,
+                    title = "Аз 1-сола боло: 5 зарба ва 5 пахш",
+                    caption = "Аз 1-сола боло: 5 зарба ба пушт, баъд 5 пахш ба шикам болотар аз ноф, ба дарун ва боло.",
+                    imageRes = R.drawable.ic_fa_child_step5
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 6,
+                    title = "Огоҳӣ ва беҳушӣ — 103",
+                    caption = "Ангуштро кӯр-кӯрона ба даҳон надаро. Танҳо чизи намоёнро аз даҳон гир. Агар аз ҳуш равад, ба 103 занг зан ва эҳёи дилу шушро оғоз кун. Баъди ҳодиса ба духтур нишон деҳ.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_child_step6
+                )
+            ),
+            doSteps = listOf(
+                "Агар сулфа кунад, гиря кунад ё гап занад: бигзор сулфа кунад, аз наздаш нарав.",
+                "Агар нафас кашида, сулфида ё овоз бароварда натавонад: ба 103 занг зан.",
+                "То 1-сола: рӯ ба поён, сар пасттар. 5 зарба байни шонаҳо, баъд 5 пахш ба миёнаи сина бо пояи як кафи даст.",
+                "Аз 1-сола боло: 5 зарба ба пушт, баъд 5 пахш ба шикам болотар аз ноф, ба дарун ва боло.",
+                "Танҳо чизи намоёнро аз даҳон гир. Баъди ҳодиса ба духтур нишон деҳ."
+            ),
+            doNotSteps = listOf(
+                "То 1-сола: ба шикам пахш накун.",
+                "Ангуштро кӯр-кӯрона ба даҳон надаро."
+            ),
+            redFlags = listOf(
+                "Агар нафас кашида, сулфида ё овоз бароварда натавонад: ба 103 занг зан.",
+                "Агар аз ҳуш равад, ба 103 занг зан ва эҳёи дилу шушро оғоз кун. Баъди ҳодиса ба духтур нишон деҳ."
+            ),
+            officialVideoUrl = "https://www.youtube.com/results?search_query=Red+Cross+baby+and+child+choking+first+aid",
+            consultPrompt = "Дар гулӯи кӯдак чизе дармондааст — қоидаҳои бехатар ва кай ба духтур нишон доданро фаҳмонед."
+        ),
+        FirstAidTopic(
+            id = "pregnant_choking",
+            title = "Зани ҳомиладор нафасгир шуд",
+            shortBadge = "Ҳомиладорӣ",
+            summary = "Ёрии бехатар ҳангоми нафасгиршавии зани ҳомиладор: зарба ба байни шонаҳо ва пахш ба миёнаи сина.",
+            imageRes = R.drawable.ic_fa_pregnant_choking,
+            videoDurationLabel = "0:20",
+            animationType = FirstAidAnimationType.CHOKING_HEIMLICH,
+            videoScenes = listOf(
+                FirstAidVideoScene(
+                    stepNumber = 1,
+                    title = "Занги фаврӣ ба 103",
+                    caption = "Ба 103 занг зан.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_pregnant_step1
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 2,
+                    title = "5 зарба байни шонаҳо",
+                    caption = "5 зарба байни шонаҳо.",
+                    imageRes = R.drawable.ic_fa_pregnant_step2
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 3,
+                    title = "5 пахш ба миёнаи сина",
+                    caption = "5 пахш аз пушт ба миёнаи сина, на ба шикам.",
+                    imageRes = R.drawable.ic_fa_pregnant_step3
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 4,
+                    title = "То баромадани чиз такрор кун",
+                    caption = "То баромадани чиз такрор кун.",
+                    imageRes = R.drawable.ic_fa_pregnant_step4
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 5,
+                    title = "Агар аз ҳуш равад — 103 ва ЭДШ",
+                    caption = "Агар аз ҳуш равад, ба 103 занг зан ва эҳёи дилу шушро оғоз кун. Танҳо чизи намоёнро аз даҳон гир. Баъди ҳодиса ба духтур нишон деҳ.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_pregnant_step5
+                )
+            ),
+            doSteps = listOf(
+                "Ба 103 занг зан.",
+                "5 зарба байни шонаҳо.",
+                "5 пахш аз пушт ба миёнаи сина, на ба шикам.",
+                "То баромадани чиз такрор кун.",
+                "Танҳо чизи намоёнро аз даҳон гир. Баъди ҳодиса ба духтур нишон деҳ."
+            ),
+            doNotSteps = listOf(
+                "Ба шикам пахш накун.",
+                "Ангуштро кӯр-кӯрона ба даҳон надаро — танҳо чизи намоёнро аз даҳон гир."
+            ),
+            redFlags = listOf(
+                "Ба 103 занг зан.",
+                "Агар аз ҳуш равад, ба 103 занг зан ва эҳёи дилу шушро оғоз кун. Баъди ҳодиса ба духтур нишон деҳ."
+            ),
+            officialVideoUrl = "https://www.youtube.com/results?search_query=Red+Cross+choking+pregnant+woman+chest+thrusts",
+            consultPrompt = "Ҳангоми нафасгир шудани зани ҳомиладор чӣ гуна кӯмаки бехатар расонида, баъди ҳодиса ба духтур муроҷиат кунем?"
         )
     )
 
@@ -514,6 +641,132 @@ object FirstAidCatalog {
             ),
             officialVideoUrl = "https://www.youtube.com/results?search_query=Red+Cross+first+aid+cuts+and+wounds",
             consultPrompt = "Как правильно очистить и защитить небольшой бытовой порез дома?"
+        ),
+        FirstAidTopic(
+            id = "child_choking",
+            title = "В горле у ребёнка застрял предмет",
+            shortBadge = "Удушье у детей",
+            summary = "Экстренная помощь детям до 1 года и старше 1 года при перекрытии дыхательных путей.",
+            imageRes = R.drawable.ic_fa_child_choking,
+            videoDurationLabel = "0:24",
+            animationType = FirstAidAnimationType.CHOKING_HEIMLICH,
+            videoScenes = listOf(
+                FirstAidVideoScene(
+                    stepNumber = 1,
+                    title = "Если кашляет, плачет или говорит",
+                    caption = "Если кашляет, плачет или говорит: дайте откашляться, не отходите от ребёнка.",
+                    imageRes = R.drawable.ic_fa_child_step1
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 2,
+                    title = "Не может дышать или издать звук — 103",
+                    caption = "Если не может вдохнуть, кашлять или издавать звуки: звоните 103.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_child_step2
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 3,
+                    title = "До 1 года: 5 ударов между лопатками",
+                    caption = "До 1 года: лицом вниз, голова ниже тела. 5 ударов между лопатками.",
+                    imageRes = R.drawable.ic_fa_child_step3
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 4,
+                    title = "До 1 года: 5 нажатий в середину груди",
+                    caption = "Затем 5 нажатий в середину груди основанием одной ладони. На живот не нажимайте.",
+                    imageRes = R.drawable.ic_fa_child_step4
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 5,
+                    title = "Старше 1 года: спина и живот",
+                    caption = "Старше 1 года: 5 ударов по спине, затем 5 нажатий на живот выше пупка, внутрь и вверх.",
+                    imageRes = R.drawable.ic_fa_child_step5
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 6,
+                    title = "Запреты и потеря сознания — 103",
+                    caption = "Не лезьте пальцем в рот вслепую. Доставайте только видимый предмет. При потере сознания звоните 103 и начинайте СЛР. После происшествия покажите врачу.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_child_step6
+                )
+            ),
+            doSteps = listOf(
+                "Если кашляет, плачет или говорит: пусть кашляет, не отходите.",
+                "Если не может дышать, кашлять или издавать звуки: звоните 103.",
+                "До 1 года: лицом вниз, голова ниже тела. 5 ударов между лопатками, затем 5 нажатий в середину груди основанием одной ладони.",
+                "Старше 1 года: 5 ударов по спине, затем 5 нажатий на живот выше пупка, внутрь и вверх.",
+                "Доставайте изо рта только видимый предмет. После происшествия покажите ребёнка врачу."
+            ),
+            doNotSteps = listOf(
+                "До 1 года: на живот не нажимайте.",
+                "Не лезьте пальцем в рот вслепую."
+            ),
+            redFlags = listOf(
+                "Если не может дышать, кашлять или издавать звуки: звоните 103.",
+                "Если потеряет сознание — звоните 103 и начинайте сердечно-лёгочную реанимацию. После происшествия покажите врачу."
+            ),
+            officialVideoUrl = "https://www.youtube.com/results?search_query=Red+Cross+baby+and+child+choking+first+aid",
+            consultPrompt = "Ребёнок подавился: напомните порядок первой помощи до 1 года и старше 1 года и на что обратить внимание у врача."
+        ),
+        FirstAidTopic(
+            id = "pregnant_choking",
+            title = "Беременная женщина подавилась",
+            shortBadge = "Беременность",
+            summary = "Безопасная помощь при удушье у беременной: 5 ударов между лопатками и 5 нажатий на середину груди.",
+            imageRes = R.drawable.ic_fa_pregnant_choking,
+            videoDurationLabel = "0:20",
+            animationType = FirstAidAnimationType.CHOKING_HEIMLICH,
+            videoScenes = listOf(
+                FirstAidVideoScene(
+                    stepNumber = 1,
+                    title = "Срочно звоните 103",
+                    caption = "Звоните 103.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_pregnant_step1
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 2,
+                    title = "5 ударов между лопатками",
+                    caption = "Нанесите 5 ударов между лопатками.",
+                    imageRes = R.drawable.ic_fa_pregnant_step2
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 3,
+                    title = "5 нажатий в середину груди",
+                    caption = "Сделайте 5 нажатий со спины в середину груди, не на живот.",
+                    imageRes = R.drawable.ic_fa_pregnant_step3
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 4,
+                    title = "Повторяйте до выхода предмета",
+                    caption = "Повторяйте цикл до выхода предмета.",
+                    imageRes = R.drawable.ic_fa_pregnant_step4
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 5,
+                    title = "При потере сознания — 103 и СЛР",
+                    caption = "Если потеряет сознание, звоните 103 и начинайте сердечно-лёгочную реанимацию. Доставайте изо рта только видимый предмет. После происшествия покажите врачу.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_pregnant_step5
+                )
+            ),
+            doSteps = listOf(
+                "Звоните 103.",
+                "5 ударов между лопатками.",
+                "5 нажатий со спины в середину груди, не на живот.",
+                "Повторяйте до выхода предмета.",
+                "Доставайте изо рта только видимый предмет. После происшествия покажите врачу."
+            ),
+            doNotSteps = listOf(
+                "Не нажимайте на живот.",
+                "Не лезьте пальцем вслепую — доставайте изо рта только видимый предмет."
+            ),
+            redFlags = listOf(
+                "Звоните 103.",
+                "Если потеряет сознание, звоните 103 и начинайте сердечно-лёгочную реанимацию. После происшествия покажите врачу."
+            ),
+            officialVideoUrl = "https://www.youtube.com/results?search_query=Red+Cross+choking+pregnant+woman+chest+thrusts",
+            consultPrompt = "Объясните безопасную помощь при удушье у беременной женщины и необходимость осмотра врача."
         )
     )
 
@@ -646,6 +899,132 @@ object FirstAidCatalog {
             redFlags = listOf("Chuqur kesilish, hayvon tishlashi, qizarish va yiringlash."),
             officialVideoUrl = "https://www.youtube.com/results?search_query=Red+Cross+first+aid+cuts+and+wounds",
             consultPrompt = "Kichik kesilgan yarani uyda qanday to'g'ri parvarish qilish kerak?"
+        ),
+        FirstAidTopic(
+            id = "child_choking",
+            title = "Bolaning tomog'iga narsa tiqilib qoldi",
+            shortBadge = "Bolalar tiqilishi",
+            summary = "1 yoshgacha va 1 yoshdan katta bolalarda nafas yo'li tiqilganda shoshilinch birinchi yordam.",
+            imageRes = R.drawable.ic_fa_child_choking,
+            videoDurationLabel = "0:24",
+            animationType = FirstAidAnimationType.CHOKING_HEIMLICH,
+            videoScenes = listOf(
+                FirstAidVideoScene(
+                    stepNumber = 1,
+                    title = "Yo'talsa, yig'lasa yoki gapirsa",
+                    caption = "Agar yo'talsa, yig'lasa yoki gapirsa: yo'talishiga qo'ying, yonidan ketmang.",
+                    imageRes = R.drawable.ic_fa_child_step1
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 2,
+                    title = "Nafas yoki ovoz bo'lmasa — 103",
+                    caption = "Agar nafas ololmasa, yo'talolmasa yoki ovoz chiqara olmasa: 103 ga qo'ng'iroq qiling.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_child_step2
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 3,
+                    title = "1 yoshgacha: kuraklar orasiga 5 zarba",
+                    caption = "1 yoshgacha: yuzini pastga, boshini pastroq tuting. Kuraklar orasiga 5 zarba bering.",
+                    imageRes = R.drawable.ic_fa_child_step3
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 4,
+                    title = "1 yoshgacha: ko'krak o'rtasiga 5 bosim",
+                    caption = "So'ng bir kaft asosi bilan ko'krak o'rtasiga 5 bosim. Qoringa bosmang.",
+                    imageRes = R.drawable.ic_fa_child_step4
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 5,
+                    title = "1 yoshdan katta: orqa va qorin",
+                    caption = "1 yoshdan katta: orqaga 5 zarba, so'ng kindikdan yuqoriga ichkariga va yuqoriga 5 bosim.",
+                    imageRes = R.drawable.ic_fa_child_step5
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 6,
+                    title = "Ogohlantirish va hushdan ketish — 103",
+                    caption = "Barmoqni og'izga ko'r-ko'rona tiqmang. Og'izdan faqat ko'rinib turgan narsani oling. Hushidan ketsa, 103 ga qo'ng'iroq qilib yurak-o'pka reanimatsiyasini boshlang. Hodisadan keyin shifokorga ko'rsating.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_child_step6
+                )
+            ),
+            doSteps = listOf(
+                "Agar yo'talsa, yig'lasa yoki gapirsa: yo'talishiga qo'ying, yonidan ketmang.",
+                "Agar nafas ololmasa, yo'talolmasa yoki ovoz chiqara olmasa: 103 ga qo'ng'iroq qiling.",
+                "1 yoshgacha: yuzini pastga, boshini pastroq tuting. Kuraklar orasiga 5 zarba, so'ng bir kaft asosi bilan ko'krak o'rtasiga 5 bosim.",
+                "1 yoshdan katta: orqaga 5 zarba, so'ng kindikdan yuqoriga ichkariga va yuqoriga 5 bosim.",
+                "Og'izdan faqat ko'rinib turgan narsani oling. Hodisadan keyin shifokorga ko'rsating."
+            ),
+            doNotSteps = listOf(
+                "1 yoshgacha: qoringa bosmang.",
+                "Barmoqni og'izga ko'r-ko'rona tiqmang."
+            ),
+            redFlags = listOf(
+                "Agar nafas ololmasa, yo'talolmasa yoki ovoz chiqara olmasa: 103 ga qo'ng'iroq qiling.",
+                "Agar hushidan ketsa, 103 ga qo'ng'iroq qiling va yurak-o'pka reanimatsiyasini boshlang. Hodisadan keyin shifokorga ko'rsating."
+            ),
+            officialVideoUrl = "https://www.youtube.com/results?search_query=Red+Cross+baby+and+child+choking+first+aid",
+            consultPrompt = "Bolaning tomog'iga narsa tiqilganda 1 yoshgacha va 1 yoshdan katta bolalar uchun xavfsiz yordam tartibini tushuntiring."
+        ),
+        FirstAidTopic(
+            id = "pregnant_choking",
+            title = "Homilador ayol bo'g'ilib qoldi",
+            shortBadge = "Homiladorlik",
+            summary = "Homilador ayol bo'g'ilganda xavfsiz yordam: kuraklar orasiga 5 zarba va ko'krak o'rtasiga 5 bosim.",
+            imageRes = R.drawable.ic_fa_pregnant_choking,
+            videoDurationLabel = "0:20",
+            animationType = FirstAidAnimationType.CHOKING_HEIMLICH,
+            videoScenes = listOf(
+                FirstAidVideoScene(
+                    stepNumber = 1,
+                    title = "103 ga qo'ng'iroq qiling",
+                    caption = "103 ga qo'ng'iroq qiling.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_pregnant_step1
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 2,
+                    title = "Kuraklar orasiga 5 zarba",
+                    caption = "Kuraklar orasiga 5 zarba bering.",
+                    imageRes = R.drawable.ic_fa_pregnant_step2
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 3,
+                    title = "Ko'krak o'rtasiga 5 bosim",
+                    caption = "Orqadan ko'krak o'rtasiga 5 bosim bering, qoringa emas.",
+                    imageRes = R.drawable.ic_fa_pregnant_step3
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 4,
+                    title = "Narsa chiqquncha takrorlang",
+                    caption = "Narsa chiqquncha takrorlang.",
+                    imageRes = R.drawable.ic_fa_pregnant_step4
+                ),
+                FirstAidVideoScene(
+                    stepNumber = 5,
+                    title = "Hushdan ketsa — 103 va reanimatsiya",
+                    caption = "Agar hushidan ketsa, 103 ga qo'ng'iroq qiling va yurak-o'pka reanimatsiyasini boshlang. Og'izdan faqat ko'rinib turgan narsani oling. Hodisadan keyin shifokorga ko'rsating.",
+                    isWarningScene = true,
+                    imageRes = R.drawable.ic_fa_pregnant_step5
+                )
+            ),
+            doSteps = listOf(
+                "103 ga qo'ng'iroq qiling.",
+                "Kuraklar orasiga 5 zarba.",
+                "Orqadan ko'krak o'rtasiga 5 bosim, qoringa emas.",
+                "Narsa chiqquncha takrorlang.",
+                "Og'izdan faqat ko'rinib turgan narsani oling. Hodisadan keyin shifokorga ko'rsating."
+            ),
+            doNotSteps = listOf(
+                "Qoringa bosmang.",
+                "Barmoqni og'izga ko'r-ko'rona tiqmang — faqat ko'rinib turgan narsani oling."
+            ),
+            redFlags = listOf(
+                "103 ga qo'ng'iroq qiling.",
+                "Agar hushidan ketsa, 103 ga qo'ng'iroq qiling va yurak-o'pka reanimatsiyasini boshlang. Hodisadan keyin shifokorga ko'rsating."
+            ),
+            officialVideoUrl = "https://www.youtube.com/results?search_query=Red+Cross+choking+pregnant+woman+chest+thrusts",
+            consultPrompt = "Homilador ayol bo'g'ilib qolganda xavfsiz yordam va shifokor ko'rigi haqida ma'lumot bering."
         )
     )
 }

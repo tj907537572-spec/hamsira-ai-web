@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.core.AttachmentImportResult
 import com.example.core.MediaAttachmentHelper
 import com.example.core.NetworkMonitor
+import com.example.data.ai.BackendConsultationException
 import com.example.data.ai.HamshiraAiRepository
 import com.example.data.ai.NurseAiClient
 import com.example.data.local.AppDatabase
@@ -472,11 +473,18 @@ class HamshiraViewModel(
                 )
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: BackendConsultationException) {
+                Log.e(TAG, "Backend consultation error", e)
+                _consultationState.value = ConsultationState.Error(
+                    message = e.message?.takeIf { it.isNotBlank() }
+                        ?: genericErrorMessage(currentSettings.language),
+                    failedPrompt = prompt,
+                    failedAttachment = attachment
+                )
             } catch (e: Exception) {
                 Log.e(TAG, "Error while consulting Hamshira AI", e)
                 _consultationState.value = ConsultationState.Error(
-                    message = e.localizedMessage?.takeIf { it.isNotBlank() }
-                        ?: genericErrorMessage(currentSettings.language),
+                    message = genericErrorMessage(currentSettings.language),
                     failedPrompt = prompt,
                     failedAttachment = attachment
                 )
@@ -539,15 +547,15 @@ class HamshiraViewModel(
     }
 
     private fun timeoutErrorMessage(language: AppLanguage): String = when (language) {
-        AppLanguage.TG -> "Вақти интизории ҷавоб ба охир расид. Пайвастро санҷед ва аз нав кӯшиш кунед."
-        AppLanguage.RU -> "Превышено время ожидания ответа. Проверьте соединение и повторите попытку."
-        AppLanguage.UZ_LATN -> "Javob kutish vaqti tugadi. Internet aloqasini tekshirib, qayta urinib ko'ring."
+        AppLanguage.TG -> "Вақти интизорӣ ба охир расид. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед."
+        AppLanguage.RU -> "Время ожидания истекло. Попробуйте позже. При опасных симптомах звоните 103."
+        AppLanguage.UZ_LATN -> "Kutish vaqti tugadi. Keyinroq urinib ko'ring. Xavfli holatda 103 ga qo'ng'iroq qiling."
     }
 
     private fun genericErrorMessage(language: AppLanguage): String = when (language) {
-        AppLanguage.TG -> "Аз модули AI ҷавоб гирифта нашуд. Пайвасти интернетро санҷед ва аз нав кӯшиш кунед."
-        AppLanguage.RU -> "Не удалось получить ответ от AI-модуля. Проверьте подключение и повторите попытку."
-        AppLanguage.UZ_LATN -> "AI modulidan javob olib bo'lmadi. Aloqani tekshirib, qayta urinib ko'ring."
+        AppLanguage.TG -> "Ҳозир ҷавоб дода наметавонам. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед."
+        AppLanguage.RU -> "Сейчас не удаётся ответить. Попробуйте позже. При опасных симптомах звоните 103."
+        AppLanguage.UZ_LATN -> "Hozir javob bera olmayapman. Keyinroq urinib ko'ring. Xavfli holatda 103 ga qo'ng'iroq qiling."
     }
 }
 

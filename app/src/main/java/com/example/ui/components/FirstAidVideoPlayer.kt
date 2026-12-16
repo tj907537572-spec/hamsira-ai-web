@@ -12,6 +12,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,6 +25,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -155,13 +157,22 @@ fun FirstAidVideoPlayer(
                         .clip(RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp))
                         .clickable { isPlaying = !isPlaying }
                 ) {
+                    val activeImageRes = activeScene.imageRes ?: topic.imageRes
+                    val hasStepIllustration = activeScene.imageRes != null
                     Image(
-                        painter = painterResource(id = topic.imageRes),
-                        contentDescription = topic.title,
-                        contentScale = ContentScale.Crop,
+                        painter = painterResource(id = activeImageRes),
+                        contentDescription = activeScene.title,
+                        contentScale = if (hasStepIllustration) ContentScale.Fit else ContentScale.Crop,
                         modifier = Modifier
                             .fillMaxSize()
-                            .alpha(if (isPlaying) 0.88f else 0.72f)
+                            .alpha(
+                                when {
+                                    hasStepIllustration && isPlaying -> 1f
+                                    hasStepIllustration -> 0.88f
+                                    isPlaying -> 0.88f
+                                    else -> 0.72f
+                                }
+                            )
                     )
 
                     Box(
@@ -169,11 +180,19 @@ fun FirstAidVideoPlayer(
                             .fillMaxSize()
                             .background(
                                 Brush.verticalGradient(
-                                    colors = listOf(
-                                        MaterialTheme.colorScheme.scrim.copy(alpha = 0.42f),
-                                        MaterialTheme.colorScheme.scrim.copy(alpha = 0.14f),
-                                        MaterialTheme.colorScheme.scrim.copy(alpha = 0.78f)
-                                    )
+                                    colors = if (hasStepIllustration) {
+                                        listOf(
+                                            MaterialTheme.colorScheme.scrim.copy(alpha = 0.22f),
+                                            Color.Transparent,
+                                            MaterialTheme.colorScheme.scrim.copy(alpha = 0.80f)
+                                        )
+                                    } else {
+                                        listOf(
+                                            MaterialTheme.colorScheme.scrim.copy(alpha = 0.42f),
+                                            MaterialTheme.colorScheme.scrim.copy(alpha = 0.14f),
+                                            MaterialTheme.colorScheme.scrim.copy(alpha = 0.78f)
+                                        )
+                                    }
                                 )
                             )
                     )
@@ -351,9 +370,12 @@ fun FirstAidVideoPlayer(
                     }
 
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.End),
                         verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.padding(end = 6.dp)
+                        modifier = Modifier
+                            .weight(1f)
+                            .horizontalScroll(rememberScrollState())
+                            .padding(end = 6.dp)
                     ) {
                         scenes.forEachIndexed { idx, scene ->
                             val isSelected = idx == activeSceneIndex

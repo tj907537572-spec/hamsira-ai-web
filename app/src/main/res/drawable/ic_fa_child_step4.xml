@@ -1,0 +1,85 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#EEF8F7"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Infant (< 1 yr) face UP on caregiver forearm, head slightly lower -->
+    <path
+        android:fillColor="#0B5F5E"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M56,136 L192,158 L188,172 L52,150 Z" />
+
+    <!-- Infant body face up -->
+    <path
+        android:fillColor="#60A5FA"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M78,108 L158,120 C166,122 166,138 156,142 L76,128 Z" />
+    <!-- Infant legs on left -->
+    <path
+        android:strokeColor="#F7CEB2"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:pathData="M76,116 L54,108" />
+    <!-- Infant head on right (slightly lower) -->
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M178,128 A13,13 0 1,1 177.9,128 Z" />
+
+    <!-- Mid-chest target circle (GREEN/TEAL) -->
+    <path
+        android:fillColor="#DCFCE7"
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="2.5"
+        android:pathData="M134,116 A10,10 0 1,1 133.9,116 Z" />
+
+    <!-- Heel of ONE palm pressing mid-chest -->
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M126,56 C134,52 146,56 148,66 L144,88 L128,88 L124,68 Z" />
+    <!-- Downward press arrow onto mid-chest -->
+    <path
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M136,90 L135,114 M135,114 L128,106 M135,114 L142,106" />
+
+    <!-- DO NOT press abdomen: Red X badge over stomach area -->
+    <path
+        android:fillColor="#FDE8E8"
+        android:strokeColor="#D9383A"
+        android:strokeWidth="2.5"
+        android:pathData="M96,118 A12,12 0 1,1 95.9,118 Z" />
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M90,124 L102,136 M102,124 L90,136" />
+
+    <!-- "5x" chest press badge -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:pathData="M236,36 H284 C289,36 292,39 292,44 V72 C292,77 289,80 284,80 H236 C231,80 228,77 228,72 V44 C228,39 231,36 236,36 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M256,48 H246 V56 H254 C258,56 259,59 259,62 C259,66 256,68 251,68 H245" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M267,56 L276,67 M276,56 L267,67" />
+</vector>

@@ -25,6 +25,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 
 @RunWith(RobolectricTestRunner::class)
@@ -103,44 +104,60 @@ class HamshiraAiRepositoryTest {
     }
 
     @Test
-    fun `streamConsultation throws localized BackendConsultationException on HTTP 500 JSON error`() = runBlocking {
-        val interceptor = Interceptor { chain ->
-            Response.Builder()
-                .request(chain.request())
-                .protocol(Protocol.HTTP_1_1)
-                .code(500)
-                .message("Internal Server Error")
-                .addHeader("Content-Type", "application/json")
-                .body("""{"error":"Proxy overloaded"}""".toResponseBody("application/json".toMediaType()))
-                .build()
-        }
-
-        val repository = HamshiraAiRepository(
-            httpClient = OkHttpClient.Builder().addInterceptor(interceptor).build()
+    fun `streamConsultation hides English error text and returns concise localized messages for 500 503 429`() = runBlocking {
+        val codesAndLanguages = listOf(
+            Triple(500, AppLanguage.TG, "Ҳозир ҷавоб дода наметавонам. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед."),
+            Triple(503, AppLanguage.TG, "Ҳозир ҷавоб дода наметавонам. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед."),
+            Triple(429, AppLanguage.TG, "Дархостҳо зиёд шуданд. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед."),
+            Triple(503, AppLanguage.RU, "Сейчас не удаётся ответить. Попробуйте позже. При опасных симптомах звоните 103."),
+            Triple(429, AppLanguage.RU, "Слишком много запросов. Попробуйте позже. При опасных симптомах звоните 103."),
+            Triple(500, AppLanguage.UZ_LATN, "Hozir javob bera olmayapman. Keyinroq urinib ko'ring. Xavfli holatda 103 ga qo'ng'iroq qiling."),
+            Triple(429, AppLanguage.UZ_LATN, "So'rovlar ko'payib ketdi. Keyinroq urinib ko'ring. Xavfli holatda 103 ga qo'ng'iroq qiling.")
         )
 
-        val failure = runCatching {
-            repository.streamConsultation(
-                history = emptyList(),
-                userPrompt = "Ҳароратам баланд аст",
-                language = AppLanguage.TG,
-                responseStyle = ResponseStyle.BALANCED
-            ).toList()
-        }.exceptionOrNull()
+        codesAndLanguages.forEach { (code, lang, expectedMessage) ->
+            val interceptor = Interceptor { chain ->
+                Response.Builder()
+                    .request(chain.request())
+                    .protocol(Protocol.HTTP_1_1)
+                    .code(code)
+                    .message("Internal Error")
+                    .addHeader("Content-Type", "application/json")
+                    .body("""{"error":"Proxy overloaded or upstream timeout"}""".toResponseBody("application/json".toMediaType()))
+                    .build()
+            }
 
-        assertTrue(failure is BackendConsultationException)
-        assertTrue(failure!!.message!!.contains("500"))
-        assertTrue(failure.message!!.contains("Proxy overloaded"))
+            val repository = HamshiraAiRepository(
+                httpClient = OkHttpClient.Builder().addInterceptor(interceptor).build()
+            )
+
+            val failure = runCatching {
+                repository.streamConsultation(
+                    history = emptyList(),
+                    userPrompt = "Савол",
+                    language = lang,
+                    responseStyle = ResponseStyle.BALANCED
+                ).toList()
+            }.exceptionOrNull()
+
+            assertTrue(failure is BackendConsultationException)
+            val msg = failure!!.message.orEmpty()
+            assertEquals(expectedMessage, msg)
+            assertFalse(msg.contains("Proxy", ignoreCase = true))
+            assertFalse(msg.contains("HTTP", ignoreCase = true))
+            assertFalse(msg.contains("Server", ignoreCase = true))
+            assertTrue(msg.contains("103"))
+        }
     }
 
     @Test
-    fun `streamConsultation throws localized BackendConsultationException on network failure and invalid JSON`() = runBlocking {
+    fun `streamConsultation returns concise localized messages on offline timeout and invalid JSON without English text`() = runBlocking {
         val offlineClient = OkHttpClient.Builder()
             .addInterceptor { throw UnknownHostException("Unable to resolve host") }
             .build()
         val offlineRepo = HamshiraAiRepository(httpClient = offlineClient)
 
-        val networkError = runCatching {
+        val networkErrorTg = runCatching {
             offlineRepo.streamConsultation(
                 history = emptyList(),
                 userPrompt = "Савол",
@@ -149,8 +166,33 @@ class HamshiraAiRepositoryTest {
             ).toList()
         }.exceptionOrNull()
 
-        assertTrue(networkError is BackendConsultationException)
-        assertTrue(networkError!!.message!!.contains("интернет", ignoreCase = true))
+        assertTrue(networkErrorTg is BackendConsultationException)
+        assertEquals(
+            "Пайвасти интернет нест. Баъдтар кӯшиш кунед. Дар ҳолати хатарнок ба 103 занг занед.",
+            networkErrorTg!!.message
+        )
+        assertFalse(networkErrorTg.message!!.contains("Unable to resolve host"))
+
+        val timeoutClient = OkHttpClient.Builder()
+            .addInterceptor { throw SocketTimeoutException("Read timed out") }
+            .build()
+        val timeoutRepo = HamshiraAiRepository(httpClient = timeoutClient)
+
+        val timeoutErrorRu = runCatching {
+            timeoutRepo.streamConsultation(
+                history = emptyList(),
+                userPrompt = "Вопрос",
+                language = AppLanguage.RU,
+                responseStyle = ResponseStyle.CONCISE
+            ).toList()
+        }.exceptionOrNull()
+
+        assertTrue(timeoutErrorRu is BackendConsultationException)
+        assertEquals(
+            "Время ожидания истекло. Попробуйте позже. При опасных симптомах звоните 103.",
+            timeoutErrorRu!!.message
+        )
+        assertFalse(timeoutErrorRu.message!!.contains("Read timed out"))
 
         val badJsonClient = OkHttpClient.Builder()
             .addInterceptor { chain ->
@@ -165,16 +207,20 @@ class HamshiraAiRepositoryTest {
             .build()
         val badJsonRepo = HamshiraAiRepository(httpClient = badJsonClient)
 
-        val jsonError = runCatching {
+        val jsonErrorUz = runCatching {
             badJsonRepo.streamConsultation(
                 history = emptyList(),
-                userPrompt = "Савол",
-                language = AppLanguage.TG,
+                userPrompt = "Savol",
+                language = AppLanguage.UZ_LATN,
                 responseStyle = ResponseStyle.CONCISE
             ).toList()
         }.exceptionOrNull()
 
-        assertTrue(jsonError is BackendConsultationException)
-        assertTrue(jsonError!!.message!!.isNotBlank())
+        assertTrue(jsonErrorUz is BackendConsultationException)
+        assertEquals(
+            "Hozir javob bera olmayapman. Keyinroq urinib ko'ring. Xavfli holatda 103 ga qo'ng'iroq qiling.",
+            jsonErrorUz!!.message
+        )
+        assertFalse(jsonErrorUz.message!!.contains("gateway", ignoreCase = true))
     }
 }

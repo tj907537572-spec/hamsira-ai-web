@@ -1,0 +1,94 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#EEF8F7"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Caregiver seated/kneeling on left -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M56,90 C56,74 70,68 84,68 C98,68 106,76 106,92 L114,172 L52,172 Z" />
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M80,34 A14,14 0 1,1 79.9,34 Z" />
+
+    <!-- Caregiver thigh / forearm sloped downward -->
+    <path
+        android:fillColor="#0B5F5E"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M98,128 L206,154 L202,168 L94,146 Z" />
+
+    <!-- Infant (< 1 yr) face-down along forearm, head LOWER than body -->
+    <!-- Infant body -->
+    <path
+        android:fillColor="#60A5FA"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M126,108 L194,124 C202,126 204,136 196,142 L130,126 Z" />
+    <!-- Infant legs -->
+    <path
+        android:strokeColor="#F7CEB2"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:pathData="M132,114 L112,108" />
+    <!-- Infant head lower, supported by hand -->
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M210,128 A13,13 0 1,1 209.9,128 Z" />
+    <!-- Caregiver supporting jaw (not neck) -->
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M198,144 L222,148 L220,156 L194,152 Z" />
+
+    <!-- Head lower slope arrow -->
+    <path
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M146,152 L228,172 M228,172 L220,165 M228,172 L219,174" />
+
+    <!-- Other hand giving 5 back blows between shoulder blades -->
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M150,58 C156,52 172,56 176,66 L170,84 L152,78 Z" />
+    <!-- Downward blow arrow between shoulder blades -->
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M164,86 L172,114 M172,114 L163,106 M172,114 L179,105" />
+
+    <!-- "5x" indicator badge -->
+    <path
+        android:fillColor="#D9383A"
+        android:pathData="M236,36 H284 C289,36 292,39 292,44 V72 C292,77 289,80 284,80 H236 C231,80 228,77 228,72 V44 C228,39 231,36 236,36 Z" />
+    <!-- 5 -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M256,48 H246 V56 H254 C258,56 259,59 259,62 C259,66 256,68 251,68 H245" />
+    <!-- x -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M267,56 L276,67 M276,56 L267,67" />
+</vector>

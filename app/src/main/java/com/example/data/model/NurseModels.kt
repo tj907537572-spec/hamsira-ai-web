@@ -195,7 +195,10 @@ data class AppStrings(
     val firstAidEmergencyBannerTitle: String,
     val firstAidEmergencyBannerSub: String,
     val firstAidEmptyMessage: String,
-    val firstAidTapToZoom: String
+    val firstAidTapToZoom: String,
+    val errorCall103Label: String,
+    val firstAidOfflineVideoFallbackTitle: String,
+    val firstAidOfflineVideoFallbackSub: String
 )
 
 fun stringsFor(language: AppLanguage): AppStrings = when (language) {
@@ -318,7 +321,10 @@ fun stringsFor(language: AppLanguage): AppStrings = when (language) {
         firstAidEmergencyBannerTitle = "Ҳолати таъҷилӣ? Фавран ба 103 / 112 занг занед",
         firstAidEmergencyBannerSub = "Дастурҳои аёнӣ барои маълумот мебошанд ва кӯмаки тиббии фавриро иваз намекунанд.",
         firstAidEmptyMessage = "Мувофиқи дархости шумо маводи ёрии аввалин ёфт нашуд",
-        firstAidTapToZoom = "Барои калон дидани акс пахш кунед"
+        firstAidTapToZoom = "Барои калон дидани акс пахш кунед",
+        errorCall103Label = "Занг ба 103",
+        firstAidOfflineVideoFallbackTitle = "Видеои онлайн бе интернет кушода намешавад",
+        firstAidOfflineVideoFallbackSub = "Расм ва дастури пурраи матнии ёрии аввалин бе интернет дастрас аст."
     )
 
     AppLanguage.RU -> AppStrings(
@@ -440,7 +446,10 @@ fun stringsFor(language: AppLanguage): AppStrings = when (language) {
         firstAidEmergencyBannerTitle = "Экстренная ситуация? Звоните 103 / 112",
         firstAidEmergencyBannerSub = "Материалы носят справочный характер и не заменяют скорую медицинскую помощь.",
         firstAidEmptyMessage = "По вашему запросу материалы не найдены",
-        firstAidTapToZoom = "Нажмите, чтобы увеличить фото"
+        firstAidTapToZoom = "Нажмите, чтобы увеличить фото",
+        errorCall103Label = "Позвонить 103",
+        firstAidOfflineVideoFallbackTitle = "Онлайн-видео недоступно без интернета",
+        firstAidOfflineVideoFallbackSub = "Фото и полная текстовая инструкция первой помощи доступны без интернета."
     )
 
     AppLanguage.UZ_LATN -> AppStrings(
@@ -562,6 +571,9 @@ fun stringsFor(language: AppLanguage): AppStrings = when (language) {
         firstAidEmergencyBannerTitle = "Shoshilinch holatmi? 103 / 112 ga qo'ng'iroq qiling",
         firstAidEmergencyBannerSub = "Ma'lumotlar tanishish uchun bo'lib, shoshilinch tibbiy yordamni almashtirmaydi.",
         firstAidEmptyMessage = "So'rovingiz bo'yicha materiallar topilmadi",
-        firstAidTapToZoom = "Rasmni kattalashtirish uchun bosing"
+        firstAidTapToZoom = "Rasmni kattalashtirish uchun bosing",
+        errorCall103Label = "103 ga qo'ng'iroq",
+        firstAidOfflineVideoFallbackTitle = "Onlayn video internetsiz ochilmaydi",
+        firstAidOfflineVideoFallbackSub = "Birinchi yordam rasmi va to'liq matnli qo'llanma internetsiz ishlaydi."
     )
 }

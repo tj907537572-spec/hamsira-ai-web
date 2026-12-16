@@ -1,0 +1,88 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#EEF8F7"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Helper standing directly behind -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M88,78 C88,64 102,58 116,58 C128,58 138,66 138,82 L142,168 L84,168 Z" />
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M114,24 A14,14 0 1,1 113.9,24 Z" />
+
+    <!-- Pregnant woman standing in front -->
+    <path
+        android:fillColor="#EC4899"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M148,76 C148,64 160,58 174,60 C188,62 196,74 196,90 C216,104 220,130 202,148 L196,168 L144,168 Z" />
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M172,26 A14,14 0 1,1 171.9,26 Z" />
+
+    <!-- Helper arm high up under armpits onto MIDDLE OF CHEST -->
+    <path
+        android:strokeColor="#0B5F5E"
+        android:strokeWidth="8"
+        android:strokeLineCap="round"
+        android:pathData="M124,84 L182,84" />
+    <!-- Hand / fist at center of sternum -->
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M184,76 A8,8 0 1,1 183.9,76 Z" />
+    <!-- Inward chest press arrow -->
+    <path
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M222,84 H196 M196,84 L204,78 M196,84 L204,90" />
+
+    <!-- Belly clearly marked with RED X (NOT on abdomen!) -->
+    <path
+        android:fillColor="#FDE8E8"
+        android:strokeColor="#D9383A"
+        android:strokeWidth="2.5"
+        android:pathData="M196,112 A14,14 0 1,1 195.9,112 Z" />
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M188,118 L204,134 M204,118 L188,134" />
+
+    <!-- "5x" badge -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:pathData="M236,34 H284 C289,34 292,37 292,42 V70 C292,75 289,78 284,78 H236 C231,78 228,75 228,70 V42 C228,37 231,34 236,34 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M256,46 H246 V54 H254 C258,54 259,57 259,60 C259,64 256,66 251,66 H245" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M267,54 L276,65 M276,54 L267,65" />
+
+    <path
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M48,168 H272" />
+</vector>

@@ -1,0 +1,75 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Warning soft background -->
+    <path
+        android:fillColor="#FFF5F5"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Left card: NO blind finger sweep into mouth -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#D9383A"
+        android:strokeWidth="2"
+        android:pathData="M26,32 H144 C150,32 154,36 154,42 V160 C154,166 150,170 144,170 H26 C20,170 16,166 16,160 V42 C16,36 20,32 26,32 Z" />
+    <!-- Head & open mouth outline -->
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M62,76 C62,58 76,46 92,46 C108,46 118,58 118,74 L106,80 L118,86 C116,102 104,112 88,112 C72,112 62,98 62,76 Z" />
+    <!-- Finger pointing in with red prohibition sign -->
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M138,76 L108,76 L108,84 L138,84 Z" />
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="4"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M85,124 A16,16 0 1,1 84.9,124 Z" />
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M74,151 L96,129" />
+
+    <!-- Right card: Unconscious -> 103 + CPR + Doctor -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="2"
+        android:pathData="M176,32 H294 C300,32 304,36 304,42 V160 C304,166 300,170 294,170 H176 C170,170 166,166 166,160 V42 C166,36 170,32 176,32 Z" />
+
+    <!-- Child lying flat on back for CPR -->
+    <path
+        android:fillColor="#60A5FA"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M196,134 H260 V148 H196 Z" />
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M274,126 A11,11 0 1,1 273.9,126 Z" />
+    <!-- CPR hands pressing chest -->
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M222,94 H238 V118 H222 Z" />
+    <path
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M230,118 L230,132 M230,132 L224,125 M230,132 L236,125" />
+
+    <!-- Urgent heart / 103 badge at top right -->
+    <path
+        android:fillColor="#D9383A"
+        android:pathData="M240,48 C236,42 226,42 224,50 C222,58 240,70 240,70 C240,70 258,58 256,50 C254,42 244,42 240,48 Z" />
+</vector>

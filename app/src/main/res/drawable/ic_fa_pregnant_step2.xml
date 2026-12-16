@@ -1,0 +1,70 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Background -->
+    <path
+        android:fillColor="#EEF8F7"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Helper standing beside/behind -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M68,80 C68,66 82,60 96,60 C110,60 120,68 120,84 L124,168 L64,168 Z" />
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M94,26 A14,14 0 1,1 93.9,26 Z" />
+
+    <!-- Pregnant woman leaning slightly forward -->
+    <path
+        android:fillColor="#EC4899"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M154,78 C158,66 172,62 186,66 C198,70 204,84 202,98 C216,112 216,134 200,148 L194,168 L146,168 Z" />
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M188,34 A14,14 0 1,1 187.9,34 Z" />
+
+    <!-- Helper hand giving 5 back blows between shoulder blades -->
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M120,56 C128,50 142,54 144,64 L138,80 L120,76 Z" />
+    <!-- Strike motion arrow -->
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:pathData="M132,76 L158,92 M158,92 L147,94 M158,92 L155,81" />
+
+    <!-- "5x" badge -->
+    <path
+        android:fillColor="#D9383A"
+        android:pathData="M236,34 H284 C289,34 292,37 292,42 V70 C292,75 289,78 284,78 H236 C231,78 228,75 228,70 V42 C228,37 231,34 236,34 Z" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M256,46 H246 V54 H254 C258,54 259,57 259,60 C259,64 256,66 251,66 H245" />
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:pathData="M267,54 L276,65 M276,54 L267,65" />
+
+    <path
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M48,168 H272" />
+</vector>

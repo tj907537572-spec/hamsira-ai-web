@@ -1,0 +1,78 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Soft medical background -->
+    <path
+        android:fillColor="#EEF8F7"
+        android:pathData="M0,0H320V200H0Z" />
+    <path
+        android:fillColor="#DDF1EF"
+        android:pathData="M235,14 A42,42 0 1,1 234.9,14 Z" />
+    <path
+        android:fillColor="#FCE7E7"
+        android:pathData="M24,140 A36,36 0 1,1 23.9,140 Z" />
+
+    <!-- Caregiver silhouette kneeling behind/beside child -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:pathData="M88,92 C88,76 102,68 118,68 C134,68 144,78 144,94 L144,168 L84,168 Z" />
+    <!-- Caregiver head -->
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M114,34 A16,16 0 1,1 113.9,34 Z" />
+    <!-- Caregiver arm supporting infant/child -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M132,96 L180,108 L184,122 L126,112 Z" />
+
+    <!-- Child figure sitting/leaning slightly forward -->
+    <path
+        android:fillColor="#38BDF8"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M178,104 C178,94 190,88 202,92 L212,138 L174,138 Z" />
+    <!-- Child head -->
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M196,60 A14,14 0 1,1 195.9,60 Z" />
+    <!-- Child hands near throat -->
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2"
+        android:pathData="M190,88 C184,84 188,76 196,80 C204,76 208,84 202,88 Z" />
+
+    <!-- Gentle back-blow motion arcs on child's upper back -->
+    <path
+        android:strokeColor="#D9383A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:pathData="M158,76 L176,90 M176,90 L166,92 M176,90 L173,80" />
+
+    <!-- First Aid cross & 103 badge -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#D9383A"
+        android:strokeWidth="2.5"
+        android:pathData="M242,32 H292 C296,32 298,34 298,38 V66 C298,70 296,72 292,72 H242 C238,72 236,70 236,66 V38 C236,34 238,32 242,32 Z" />
+    <path
+        android:fillColor="#D9383A"
+        android:pathData="M263,40 H271 V48 H279 V56 H271 V64 H263 V56 H255 V48 H263 Z" />
+
+    <!-- Ground line -->
+    <path
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M48,168 H272" />
+</vector>

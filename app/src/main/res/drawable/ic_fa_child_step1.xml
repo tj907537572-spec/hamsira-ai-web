@@ -1,0 +1,74 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="200dp"
+    android:viewportWidth="320"
+    android:viewportHeight="200">
+
+    <!-- Soft background -->
+    <path
+        android:fillColor="#EEF8F7"
+        android:pathData="M0,0H320V200H0Z" />
+
+    <!-- Stay close: Parent standing close beside child -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M80,82 C80,68 94,62 108,62 C122,62 134,68 134,82 L138,166 L76,166 Z" />
+    <path
+        android:fillColor="#F4C2A1"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M107,28 A15,15 0 1,1 106.9,28 Z" />
+    <!-- Encouraging arm near child -->
+    <path
+        android:strokeColor="#0E7C7B"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:pathData="M128,88 L158,104" />
+
+    <!-- Child upright coughing effectively -->
+    <path
+        android:fillColor="#38BDF8"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M168,108 C168,96 180,92 192,92 C204,92 212,100 212,112 L214,166 L166,166 Z" />
+    <path
+        android:fillColor="#F7CEB2"
+        android:strokeColor="#1E293B"
+        android:strokeWidth="2.5"
+        android:pathData="M190,62 A14,14 0 1,1 189.9,62 Z" />
+    <!-- Open mouth coughing -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M200,76 A4,4 0 1,1 199.9,76 Z" />
+
+    <!-- Cough / air waves coming out -->
+    <path
+        android:strokeColor="#16A34A"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M214,72 Q222,78 214,84 M224,66 Q234,78 224,90 M234,60 Q246,78 234,96" />
+
+    <!-- Green Checkmark badge: Let them cough, do not hit back, stay nearby -->
+    <path
+        android:fillColor="#DCFCE7"
+        android:strokeColor="#16A34A"
+        android:strokeWidth="2.5"
+        android:pathData="M266,24 A20,20 0 1,1 265.9,24 Z" />
+    <path
+        android:strokeColor="#16A34A"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M256,44 L263,51 L277,37" />
+
+    <!-- Ground line -->
+    <path
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M48,166 H272" />
+</vector>
